@@ -1,20 +1,196 @@
+:root {
+  --color-red: hsl(0, 78%, 62%);
+  --color-cyan: hsl(180, 62%, 55%);
+  --color-orange: hsl(34, 97%, 64%);
+  --color-blue: hsl(212, 86%, 64%);
+  --color-heading: hsl(234, 12%, 34%);
+  --color-text: hsl(212, 6%, 44%);
+  --color-white: hsl(0, 0%, 100%);
+  --color-page: hsl(0, 0%, 98%);
+  --color-link: hsl(228, 45%, 44%);
+  --color-shadow: hsla(213, 47%, 67%, 0.35);
+
+  --font-main: 'Poppins', sans-serif;
+  --font-body: 0.9375rem;
+  --font-card-title: 1.25rem;
+  --font-attribution: 0.6875rem;
+
+  --space-xs: 0.5rem;
+  --space-sm: 0.8125rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 2.5rem;
+  --space-3xl: 4rem;
+
+  --card-width: 21.875rem;
+  --card-min-height: 15.625rem;
+  --card-radius: 0.5rem;
+  --card-border-size: 0.25rem;
+  --icon-size: 4rem;
+}
+
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-    
+  min-height: 100vh;
+  background-color: var(--color-page);
+  color: var(--color-text);
+  font-family: var(--font-main);
+  font-size: var(--font-body);
 }
 
+main {
+  width: min(100%, 75rem);
+  margin-inline: auto;
+  padding: clamp(5rem, 7vw, 6.375rem) clamp(2rem, 5vw, 2.5rem) var(--space-3xl);
+}
 
+.hero {
+  width: min(100%, 33.75rem);
+  margin-inline: auto;
+  text-align: center;
+}
 
+.hero__eyebrow {
+  color: var(--color-heading);
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  font-weight: 200;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+
+h1 {
+  color: var(--color-heading);
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0;
+  margin-block-end: var(--space-md);
+}
+
+.hero__description {
+  line-height: 1.65;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, var(--card-width)));
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xl);
+  margin-block-start: clamp(4.75rem, 7vw, 5rem);
+}
+
+.features__middle {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+.feature-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: var(--card-min-height);
+  background-color: var(--color-white);
+  padding: var(--space-xl);
+  border-radius: var(--card-radius);
+  border-block-start: var(--card-border-size) solid;
+  box-shadow: 0 1rem 1.875rem -0.75rem var(--color-shadow);
+  overflow: hidden;
+}
+
+.feature-card h2 {
+  color: var(--color-heading);
+  font-size: var(--font-card-title);
+  font-weight: 600;
+  line-height: 1.2;
+  margin-block-end: var(--space-sm);
+}
+
+.feature-card p {
+  font-size: 0.8125rem;
+  line-height: 1.75;
+}
+
+.feature-card img {
+  width: var(--icon-size);
+  height: var(--icon-size);
+  align-self: flex-end;
+  margin-block-start: auto;
+}
+
+.feature-card--supervisor {
+  border-block-start-color: var(--color-cyan);
+}
+
+.feature-card--team {
+  border-block-start-color: var(--color-red);
+}
+
+.feature-card--karma {
+  border-block-start-color: var(--color-orange);
+}
+
+.feature-card--calculator {
+  border-block-start-color: var(--color-blue);
+}
 
 .attribution {
-    font-size: 0.6875rem; text-align: center;
+  color: var(--color-text);
+  font-size: var(--font-attribution);
+  text-align: center;
+  padding: var(--space-md);
 }
 
 .attribution a {
-    color: hsl(228, 45%, 44%);
+  color: var(--color-link);
+}
+
+@media (max-width: 56.25rem) {
+  main {
+    padding-block-start: 5.25rem;
+  }
+
+  .features {
+    grid-template-columns: minmax(0, var(--card-width));
+  }
+}
+
+@media (max-width: 30rem) {
+  main {
+    padding: 5rem 2rem var(--space-3xl);
+  }
+
+  .hero {
+    text-align: center;
+  }
+
+  .hero__eyebrow,
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  .hero__description {
+    line-height: 1.65;
+  }
+
+  .features {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-lg);
+    margin-block-start: var(--space-3xl);
+  }
+
+  .features__middle {
+    gap: var(--space-lg);
+  }
+
+  .feature-card {
+    min-height: 13.875rem;
+    padding: 1.75rem;
+  }
 }
